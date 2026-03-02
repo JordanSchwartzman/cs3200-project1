@@ -1,0 +1,39 @@
+<%- include('../_header') %>
+
+<h2>Study Groups</h2>
+<a class="btn" href="/groups/new">+ New Group</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Course Code</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% groups.forEach(g => { %>
+    <tr>
+      <td><%= g.groupId %></td>
+      <td><%= g.groupName %></td>
+      <td><%= g.description %></td>
+      <td><%= g.courseCode || '—' %></td>
+      <td class="actions">
+        <a class="btn" href="/groups/<%= g.groupId %>/edit">Edit</a>
+        <form class="inline" action="/groups/<%= g.groupId %>?_method=DELETE" method="POST"
+              onsubmit="return confirm('Delete this group and all its sessions?')">
+          <button type="submit">Delete</button>
+        </form>
+        <a class="btn" href="/sessions?groupId=<%= g.groupId %>">Sessions</a>
+      </td>
+    </tr>
+    <% }) %>
+    <% if (groups.length === 0) { %>
+    <tr><td colspan="5">No groups yet.</td></tr>
+    <% } %>
+  </tbody>
+</table>
+
+<%- include('../_footer') %>

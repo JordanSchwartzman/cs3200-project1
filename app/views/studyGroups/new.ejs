@@ -1,0 +1,21 @@
+<%- include('../_header') %>
+
+<h2>New Study Group</h2>
+<div class="form-wrap">
+  <form action="/groups" method="POST">
+    <label>Group Name</label>
+    <input type="text" name="groupName" required>
+
+    <label>Description</label>
+    <textarea name="description" rows="3" required></textarea>
+
+    <label>Course Code <small>(optional)</small></label>
+    <input type="text" name="courseCode" placeholder="e.g. CS3200">
+
+    <br>
+    <button type="submit">Create Group</button>
+    <a class="btn" href="/groups">Cancel</a>
+  </form>
+</div>
+
+<%- include('../_footer') %>

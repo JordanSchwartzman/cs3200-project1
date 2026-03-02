@@ -1,0 +1,37 @@
+<%- include('../_header') %>
+
+<h2>New Session</h2>
+<div class="form-wrap">
+  <form action="/sessions" method="POST">
+    <label>Title</label>
+    <input type="text" name="title" required>
+
+    <label>Study Group</label>
+    <select name="groupId" required>
+      <option value="">— Select Group —</option>
+      <% groups.forEach(g => { %>
+      <option value="<%= g.groupId %>"><%= g.groupName %></option>
+      <% }) %>
+    </select>
+
+    <label>Room</label>
+    <select name="roomId" required>
+      <option value="">— Select Room —</option>
+      <% rooms.forEach(r => { %>
+      <option value="<%= r.roomId %>"><%= r.buildingName %> <%= r.roomNumber %></option>
+      <% }) %>
+    </select>
+
+    <label>Start Time <small>(YYYY-MM-DD HH:MM)</small></label>
+    <input type="text" name="startTime" placeholder="2026-03-01 14:00" required>
+
+    <label>End Time <small>(YYYY-MM-DD HH:MM)</small></label>
+    <input type="text" name="endTime" placeholder="2026-03-01 16:00" required>
+
+    <br>
+    <button type="submit">Create Session</button>
+    <a class="btn" href="/sessions">Cancel</a>
+  </form>
+</div>
+
+<%- include('../_footer') %>
